@@ -10,19 +10,6 @@ Automated system that monitors a CSV file for new leads and automatically dispat
 - ⚙️ Configurable polling interval
 - 🚀 Simple and lightweight
 
-## Project Structure
-
-```
-crm_automation/
-├── automation.py          # Main automation logic
-├── omnidim_client.py      # OmniDim API client
-├── config.py              # Configuration management
-├── requirements.txt       # Python dependencies
-├── leads_input.csv        # Input CSV with leads
-├── .env                   # Environment variables (create this)
-└── README.md             # Documentation
-```
-
 ## Setup
 
 ### 1. Install Dependencies
@@ -53,14 +40,13 @@ POLL_INTERVAL=10
 
 ### Input CSV Format
 
-Your input CSV file should have the following columns:
+Your input CSV file should have the "phone_number"  column rest are optional, for eg:-
 
 | Column | Required | Description |
-|--------|----------|-------------|
-| lead_id | Yes | Unique identifier for the lead |
-| phone_number | Yes | Phone number with country code (e.g., +918376069116) |
-| name | Optional | Lead's name |
-| email | Optional | Lead's email |
+|--------------|----------|-------------|
+| phone_number | Yes      | Phone number with country code (e.g., +918376069116) |
+| name         | Optional | Lead's name  |
+| email        | Optional | Lead's email |
 
 **Example CSV:**
 
@@ -86,39 +72,6 @@ python automation.py
 ### Adding New Leads
 
 Simply add new rows to your input CSV file. The automation will automatically detect and process them within the polling interval.
-
-## Code Overview
-
-### automation.py
-
-Main automation loop that:
-- Reads leads from CSV file
-- Filters for new/unprocessed leads
-- Dispatches calls via OmniDim API
-- Tracks processed leads in memory
-
-### omnidim_client.py
-
-API client that:
-- Handles authentication with OmniDim API
-- Sends call dispatch requests
-- Manages API responses and errors
-
-### config.py
-
-Configuration management:
-- Loads environment variables from `.env`
-- Provides configuration constants to other modules
-
-## Error Handling
-
-- Failed API calls are logged and the lead is marked as processed
-- The system continues running even if individual calls fail
-- Network errors are caught and logged
-
-## Stopping the Automation
-
-Press `Ctrl+C` to gracefully stop the automation.
 
 ## API Integration
 
@@ -149,29 +102,3 @@ This implementation makes direct HTTP calls to the OmniDimension API:
 - ✅ Monitor the console output for any errors
 - ✅ Ensure you have consent for automated calls
 - ✅ Comply with Do-Not-Call regulations
-
-## Troubleshooting
-
-**Issue:** Calls not being dispatched
-- Check that your `.env` file has the correct API key and Agent ID
-- Verify phone numbers include country codes with `+` prefix
-- Check console output for specific error messages
-
-**Issue:** Duplicate calls being made
-- The automation tracks processed leads in memory
-- If you restart the script, it will process all leads again
-- To avoid this, leads should be removed from CSV after processing
-
-**Issue:** Rate limit errors
-- The automation includes a 2-second delay between calls
-- If you still hit limits, increase the delay in `automation.py`
-
-## License
-
-This project is provided as-is for use with OmniDimension API.
-
-## Support
-
-For issues related to:
-- **OmniDim API:** Contact OmniDimension support
-- **This automation:** Check the console logs and troubleshooting guide above
